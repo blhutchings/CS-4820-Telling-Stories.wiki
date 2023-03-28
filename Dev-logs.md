@@ -1,1 +1,0 @@
-various pieces of information anyone working on this project

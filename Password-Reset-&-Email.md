@@ -3,7 +3,7 @@ JSON web tokens (JWTs) are used for user authentication and bycrypt is used for 
 
 **Warning:** this functionality will not work if the systems administrator does not have a smtp server and email setup. This is an additional step that is not covered within the app. There are various ways to go about this but it is entirely up to you. For some ideas you can either: 
 * Setup and maintain your own smtp server
-* Cloud based smtp provider ex) sendgrid.com (note: we are not affiliate nor endorse the use of this business, they were found via a simple google search, do you due diligence)
+* Cloud based smtp provider ex) sendgrid.com (note: we are not affiliate nor endorse the use of this business, they were found via a simple google search)
 * Use smtp server relays, or look for ‘free’ smtp servers (we used googles/gmails server for our small-scale development) 
 
 

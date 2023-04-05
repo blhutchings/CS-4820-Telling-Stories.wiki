@@ -1,6 +1,10 @@
+# Overview 
+
 Welcome to the CS-4820-Telling-Stories wiki! 
 This app is an extension of the commonly used H5P framework (which can be found at [www.h5p.org](http://www.h5p.org/)). With H5P it's easy to make interactive content! And now, with our app, it's easy to create, edit and manage all of your H5P content. 
- 
+
+[[https://github.com/blhutchings/CS-4820-Telling-Stories/blob/develop/images/homePage.png]]
+
 # Available Features 
 
 * Account creation
@@ -25,26 +29,28 @@ This application makes use of:
 
 # How to Deploy Our App
 
-## Requirements 
+## Requirements... 
 Our Our application makes use of various technologies. For an end user to successfully deploy our it you will need:
 * Node.js and npm 
 * SMTP server and associated email to handle all outgoing emails
 * SQL database that you manage/have executive control over
 
-Clone our repo: 
+***
+
+1) Clone our repo: 
 ```Git clone https://github.com/blhutchings/CS-4820-Telling-Stories.git``` 
 
-Install various dependencies via:
+2) Install various dependencies via:
 ```npm install``` 
 
-Creation of env/secrets file with the following variables:
+3) Creation of env/secrets file with the following variables:
 ``` 
 DATABASE_URL= 
 SESSION_SECRET= 
 EMAIL= 
 EMAIL_PASSWORD= 
 ``` 
-And finally.. **Launch the app!**
+4) And finally.. **Launch the app!**
 ```npm run start``` 
 
 

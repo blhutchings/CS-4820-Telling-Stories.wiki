@@ -1,6 +1,6 @@
 Users.js file defines a set of endpoints for handling requests related to user administration functionalities (CREATE, READ, UPDATE, DELETE) in an Express web application. The file exports an Express router object, which can be used as middleware to handle various HTTP requests. 
 
-## Endpoints:
+## Endpoints
 
 `GET /:`
 

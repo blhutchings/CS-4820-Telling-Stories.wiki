@@ -30,7 +30,7 @@ This application makes use of:
 # How to Deploy Our App
 
 ## Requirements... 
-Our Our application makes use of various technologies. For an end user to successfully deploy our it you will need:
+Our application makes use of various technologies. For an end user to successfully deploy it you will need:
 * Node.js and npm 
 * SMTP server and associated email to handle all outgoing emails
 * SQL database that you manage/have executive control over

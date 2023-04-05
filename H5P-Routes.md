@@ -2,22 +2,28 @@ JavaScript file for handling the routes of the H5P (HTML5 Package) editor and pl
 
 ## Endpoints
 
-### GET ${h5pEditor.config.playUrl}/:contentId: 
+`GET ${h5pEditor.config.playUrl}/:contentId: `
+
 This endpoint renders the completed H5P component with the provided contentId parameter. It uses the h5pPlayer module to render the H5P page, passing in the contentId, req.user (user object), languageOverride (optional language override, default is 'auto'), and other rendering options. The rendered H5P page is sent as a response to the client with a 200 status code.
 
-### GET /edit/:contentId: 
+`GET /edit/:contentId: `
+
 This endpoint renders the H5P editor page for the content with the provided contentId parameter. It uses the h5pEditor module to render the editor page, passing in the contentId, languageOverride, and req.user (user object). The rendered editor page is sent as a response to the client with a 200 status code.
 
-### POST /edit/:contentId: 
+`POST /edit/:contentId: `
+
 This endpoint saves or updates the H5P content with the provided contentId parameter. It expects the content data in the request body as req.body.params.params, req.body.params.metadata, req.body.library, and req.user. It uses the h5pEditor module to save or update the content and returns the contentId of the saved or updated content as a JSON response to the client with a 200 status code.
 
-### GET /new: 
+`GET /new: `
+
 This endpoint renders the H5P editor page for creating new content. It uses the h5pEditor module to render the editor page with no contentId, passing in the languageOverride and req.user. The rendered editor page is sent as a response to the client with a 200 status code.
 
-### POST /new: 
+`POST /new: `
+
 This endpoint creates new H5P content. It expects the content data in the request body as req.body.params.params, req.body.params.metadata, req.body.library, and req.user. It uses the h5pEditor module to create the content and returns the contentId of the created content as a JSON response to the client with a 200 status code.
 
-### GET /delete/:contentId: 
+`GET /delete/:contentId: `
+
 This endpoint deletes the H5P content with the provided contentId parameter. It uses the h5pEditor module to delete the content and returns a success message as a response to the client with a 200 status code. If an error occurs while deleting the content, an error message is sent with a 500 status code.
 
 # H5P CONTENT ROUTE

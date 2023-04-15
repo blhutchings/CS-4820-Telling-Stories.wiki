@@ -17,14 +17,11 @@ This app is an extension of the commonly used H5P framework (which can be found 
 # Tech Stack
 This application makes use of: 
 * Node.js 
-* Javascript
-* CSS
-* Sql
-* Mongodb
+* SQL
 * Express.js
 * EJS Templating language
 * Jest and Cypress for testing
-* Pisma for our ORM language
+* Prisma for our ORM language
 * And finally, numerous javascript packages created by various developers all over the world!
 
 # How to Deploy Our App

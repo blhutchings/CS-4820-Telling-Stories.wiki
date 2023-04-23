@@ -1,7 +1,7 @@
 # Overview 
 
 Welcome to the CS-4820-Telling-Stories wiki! 
-This app is an extension of the commonly used H5P framework (which can be found at [www.h5p.org](http://www.h5p.org/)). With H5P it's easy to make interactive content! And now, with our app, it's easy to create, edit and manage all of your H5P content. 
+This app is an extension of the commonly used H5P framework (which can be found at [www.h5p.org](http://www.h5p.org/)). With H5P it's easy to make interactive content! And now, with our app, it's easy to create, edit and manage all of your H5P content. Now, before we hop into the implementation details, we would like to give another heartfelt thanks to the Lumie Education team. as their NodeJS-H5P library was an integral part to our application and how we interface with the H5P framework (p.s there is a wiki page dedicated to how we used this library). Their project can be found here: [GitHub page](https://github.com/Lumieducation/H5P-Nodejs-library).  
 
 [[https://github.com/blhutchings/CS-4820-Telling-Stories/blob/develop/images/homePage.png]]
 

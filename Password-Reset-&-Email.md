@@ -11,7 +11,7 @@ JSON web tokens (JWTs) are used for user authentication and bycrypt is used for 
 ## Email 
 We are using nodemailer to facilitate the transfer of our emails. This library is fully open source and can be found here: [[https://github.com/nodemailer/nodemailer]]. Our implementation of this library can be found within the /utils/email/sendEmail.js directory. The only code the end user should have to modify with their smtp server information is: 
 
-[[https://github.com/blhutchings/CS-4820-Telling-Stories/blob/develop/images/sendEmailCode.png]] 
+[[https://github.com/blhutchings/CS-4820-Telling-Stories/blob/main/images/sendEmailCode.png]] 
 
 ## Password Reset 
 ```POST /forgot```

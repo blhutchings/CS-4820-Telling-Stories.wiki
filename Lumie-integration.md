@@ -6,6 +6,6 @@ Our project makes use of Lumie Education's H5P-NodeJs library found here: [GitHu
  
 The Lumie project provides an example architecture diagram that is relatively unchanged in our final implementation, it can be see below:  
 
-[[https://github.com/blhutchings/CS-4820-Telling-Stories/blob/develop/images/lumie.png]]  
+[[https://github.com/blhutchings/CS-4820-Telling-Stories/blob/main/images/lumie.png]]  
   
 As you can see, the parts in blue are the components we implement. A typical flow would be as follows. A user connects to our web client, navigates to the correct Express route/endpoint, requests a certain component which is then sent to and handled by Lumies H5P server. We then handle the permanent storage and retrieval of any H5P components.

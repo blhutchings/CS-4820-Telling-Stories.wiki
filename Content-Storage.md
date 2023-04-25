@@ -1,5 +1,5 @@
 This application comes with a choice for how a user's content is stored. The first is the local file system. This setting saves the content locally to the server instance and is only available on that server instance. This causes the application to be scaled horizontally as a user's content data is stored in MySQL and does not know where the content is located. So it is only recommended for single instances, but the easiest.
-The other option is using a centralized storage option using MongoDB and an S3 compatible solution (A free and open-source alternative is [MinIO](https://min.io/)). With this solution, MongoDB is used for general h5p form, and the bucket is used for the binaries.
+The other option is using a centralized storage option using MongoDB and an S3 compatible solution (A free and open-source alternative is [MinIO](https://min.io/)). With this solution, MongoDB is used for general h5p form data, and the bucket is used for the binaries.
 
 Most of the implementation can be found in the ```createH5PEditor.js``` file as the H5PEditior is the god object that handles anything related to H5P.
 

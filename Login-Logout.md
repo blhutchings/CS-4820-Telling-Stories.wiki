@@ -36,7 +36,7 @@ The `req.logout()` function takes a callback function that is executed after the
 Otherwise, if the logout process completes successfully, the user is redirected to the root URL `'/'` using the `res.redirect()` method. This will typically redirect the user to the homepage of the website or application.
 
 
-##Passport
+## Module
 
 This module is used in login routes that exports a function `initialize()` that takes three parameters:
 - `passport`: an instance of the Passport module, which provides authentication middleware for Node.js applications.

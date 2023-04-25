@@ -26,7 +26,7 @@ This endpoint creates new H5P content. It expects the content data in the reques
 
 This endpoint deletes the H5P content with the provided contentId parameter. It uses the h5pEditor module to delete the content and returns a success message as a response to the client with a 200 status code. If an error occurs while deleting the content, an error message is sent with a 500 status code.
 
-# H5P CONTENT ROUTE
+# H5P Content Manager
 This function is used to handle HTTP requests related to rendering H5P content metadata using the provided editor object. It is intended to be used as a middleware function in an Express application.
 
 ###  Parameters:

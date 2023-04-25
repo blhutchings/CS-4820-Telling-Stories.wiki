@@ -19,18 +19,21 @@ The url parameter is used to specify the connection URL for the MySQL database, 
 ```model User{}``` 
 
 Used to store information about each unique user, has the following fields: 
-* id: an integer field that serves as the primary key of the User model. It is annotated with @id and @default(autoincrement()) to indicate that it is an auto-incrementing primary key.
-* email: a string field annotated with @unique to indicate that each email must be unique in the database.
-* password: a string field to store the user's password.
-* firstName: an optional string field to store the user's first name.
-* lastName: an optional string field to store the user's last name.
-* createdAt: a datetime field annotated with @default(now()) to indicate that it will automatically set the current date and time as the default value for this field when a new User record is created.
-* role: an array field of UserRole type to store the roles assigned to the user. 
+* id Int Serves as the primary key of the User model. It is annotated with @id and @default(autoincrement()) to indicate that it is an auto-incrementing primary key.
+* email String Annotated with @unique to indicate that each email must be unique in the database.
+* password String Store the hashed user's password.
+* firstName String Optional string field to store the user's first name.
+* lastName String Optional string field to store the user's last name.
+* createdAt DateTime Annotated with @default(now()) to indicate that it will automatically set the current date and time as the default value for this field when a new User record is created.
+* UserRole: a relation identifier field of UserRole 
+* Content: a relation identifier field of Content
+
+
 
 ```model UserRole{}``` 
 
 UserRole represents the relationship between a User and a Role. The UserRole model has three fields: 
-* id: an integer field that serves as the primary key for the model and is set to auto-increment by default.
+* id Int Serves as the primary key for the model and is set to auto-increment by default.
 * user: a relation field that links a UserRole record to a User record. This field is annotated with the @relation directive, which specifies the fields used to establish the relation between the two models. In this case, the fields array contains a single element id, which refers to the primary key of the User model. The references array contains the same value [id], indicating that the user field is a foreign key that references the id field of the User model.
 * role: a field that stores the user's role.
 
@@ -39,5 +42,17 @@ UserRole represents the relationship between a User and a Role. The UserRole mod
  
 Role is an enum that defines two possible values, User and Admin. Enums are often used to represent a fixed set of values that have a clear meaning in the context of an application, such as user roles. We are using it to classify each of our users into either User or Admin (thus dictating what they are able to do on our site). 
 
+```model Content{}```
 
-  
+Content represents the permissions and user attached to a piece of content.
+
+ * @@id([id, userId]): A Composite key to specify the user attached to the content
+ * id String The content Id
+ * userId Int The user's id
+ * updatedAt DateTime Last time content was updated
+ * isOwner Boolean Used to tell if userId attached is the original owner
+ * delete Boolean Whether the user can delete the content
+ * download Boolean Whether the user can download the content
+ * edit Boolean Whether the user can edit the content
+ * view Boolean Whether the user can view the content
+

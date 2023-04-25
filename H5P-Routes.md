@@ -29,16 +29,16 @@ This endpoint deletes the H5P content with the provided contentId parameter. It 
 # H5P Content Manager
 This function is used to handle HTTP requests related to rendering H5P content metadata using the provided editor object. It is intended to be used as a middleware function in an Express application.
 
-###  Parameters:
+###  Parameters
 editor (object): An instance of the H5P editor object from the @lumieducation/h5p-server package.
 
-### Functionality:
+### Functionality
 Retrieves a list of content IDs using the editor.contentManager.listContent() method.
 Fetches metadata for each content ID using the editor.contentManager.getContentMetadata() method, passing in the content ID and the req.user object for authentication.
 Maps the fetched metadata to an array of content objects with properties content (metadata) and id (content ID).
 Sends the array of content objects as a JSON response to the client using res.json().
 
-### Response:
+### Response
 Status 200: The array of content objects is sent as the response body, and the response is terminated with res.end().
 Status 500: If an error occurs during the retrieval or mapping of content metadata, an error message is sent as the response body, and the response is terminated with res.end().
 

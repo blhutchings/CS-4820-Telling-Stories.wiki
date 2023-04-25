@@ -4,48 +4,49 @@ The following packages are used in this code:
 
 * express: A web framework for Node.js
 * express-validator: A middleware for validating form data in Express.js
+* express-flash: A middleware to throw flash messages to the user
+* passport: It provides an easy-to-use and flexible authentication framework that enables developers to authenticate users using various authentication strategies such as OAuth, local username and password
 * bcrypt: A package for hashing passwords
 * authenticate: A custom module for checking if the user is authenticated
 * database: A custom module for connecting to the database
 
 ## Endpoints
-The routing code handles all the HTTP requests to the '/registration' route. There are two routes defined: a GET route and a POST route.
+The routing code handles all the HTTP requests to the '/registration' route. There are three routes defined: a GET route, a DELETE route, and a POST route.
 
-If the NODE_ENV environment variable is not set to "production". If it's not, the dotenv library is used to load environment variables from a .env file. This is a best practice in order to keep sensitive information (such as API keys and secrets) separate from the codebase.
+`GET /login`
 
-Next, various dependencies are imported into the script, including express, bcrypt, passport, express-flash, express-session, and others.
+It generates the view page for the login to user. The Authenticate module checks if the user is not logged in. If not, then it will return the login page with a login form.
 
-The bcrypt library is used to hash user passwords and generate a salt value, which is used to make the password hashes more secure.
+`POST /login`
 
-The passport library is used to handle user authentication. The initializePassport function is called to initialize the passport middleware, and it's passed two functions as arguments: one to retrieve a user by their email address and another to retrieve a user by their ID. These functions are used by the passport library to look up a user in the database.
+This code snippet is defining a route using the HTTP POST method with the path `/login` on a router object. It is using the passport.js middleware to authenticate users using the "local" strategy.
 
-Express-flash and express-session are middleware used to store messages and session data, respectively. The session secret is stored in an environment variable, as is the JWT secret used by the jsonwebtoken library.
+The `checkNotAuthenticated` function is being used as middleware to ensure that the user is not already authenticated before attempting to log in.
 
-The express application is then configured to use various middleware, such as express-urlencoded for parsing form data, and method-override for allowing HTTP methods other than GET and POST.
+If the user is successfully authenticated, they will be redirected to `/account/content`. Otherwise, if authentication fails, they will be redirected to `/account/login`. Additionally, the `failureFlash` option is set to `true`, which means that a flash message will be displayed to the user in case of a failed login attempt.
 
-The main function starts the express application on port 8080 (if running locally) and logs a message to the console when the server has started.
+In summary, this route defines a route for user login authentication using passport.js middleware and redirects the user to different pages based on the success or failure of the authentication process.
 
-The application then defines several routes, including '**/**', '/**create**', '/**login**', '/**registration**', and others. These routes are handled using the server.get and server.post methods. For example, the '/**login**' route is handled by the server.get method to display a login form and the server.post method to handle the submitted form data.
+`DELETE /logout`
 
-The '/**registration**' route uses the express-validator library to perform form validation on the submitted data. The form input fields (such as password, confirmPassword, and email) are checked for specific conditions, such as not being empty, being a certain length, or matching a specific pattern. If the form input fails validation, an error message is stored using the express-flash library and the user is redirected back to the form page.
+This defines a route for handling user logout requests using the HTTP DELETE method. The `req.logout()` method is a function provided by the passport.js middleware which removes the authenticated user's credentials from the session, effectively logging them out. 
 
-If the form input passes validation, a new user is created in the database using the Prisma client and the user's email and hashed password are stored. A new UserRole object is also created and connected to the newly created User object.
+The `req.logout()` function takes a callback function that is executed after the user is logged out. In this case, the callback function checks for any errors during the logout process, and if there are any errors, it calls the `next()` function with the error as a parameter. 
 
-Finally, the user is redirected to a different page, depending on the outcome of the registration process.
+Otherwise, if the logout process completes successfully, the user is redirected to the root URL `'/'` using the `res.redirect()` method. This will typically redirect the user to the homepage of the website or application.
 
-The following code is a route that handles logging out a user from a web application. It is implemented using the Express.js framework and the Passport.js authentication middleware.
 
-`router.delete("/logout", (req, res) => {
-    req.logout(req.user, err => {
-        if (err) return next(err)
-        res.redirect("/")
-    })
-})`
+##Passport
 
-The route is accessed using an HTTP DELETE request to the "/logout" endpoint. When the route is accessed, it will call the req.logout method on the req object that is passed in as a parameter. This method is provided by the Passport.js middleware and is used to remove the authenticated user's session.
+This module is used in login routes that exports a function `initialize()` that takes three parameters:
+- `passport`: an instance of the Passport module, which provides authentication middleware for Node.js applications.
+- `getUserByEmail`: a function that retrieves a user object from the database given their email address.
+- `getUserWithRoles`: a function that retrieves a user object from the database, along with their associated roles.
 
-If an error occurs during the logout process, the code will handle it by calling the next function with the error as a parameter. The return statement is used to ensure that the function execution is stopped if an error occurs.
+The `initialize()` function configures a local strategy for authenticating users. The strategy uses the email address as the username field, which is specified by `{ usernameField: 'email' }` when calling the `new LocalStrategy()` constructor.
 
-If the logout process is successful, the code will redirect the user to the application's homepage using the res.redirect method.
+The `authenticateUsers()` function is defined to handle the actual authentication of users. It takes an email address and password, and uses `getUserByEmail()` to retrieve the user object associated with the email address. If the user does not exist, `done()` is called with `false` and an error message. Otherwise, the password is checked against the user's hashed password using bcrypt's `compare()` method. If the password is correct, `done()` is called with the user object, indicating successful authentication. Otherwise, `done()` is called with `false` and an error message.
 
-Overall, this code is responsible for handling the logout functionality for a web application. It ensures that the authenticated user's session is removed and redirects the user to the homepage after the logout process is complete.
+The `passport.serializeUser()` and `passport.deserializeUser()` methods are also defined in this code. These methods are used to store the user object in the session and retrieve it when needed. `serializeUser()` takes a user object and returns its id, while `deserializeUser()` takes an id and retrieves the corresponding user object using `getUserWithRoles()`. It then modifies the user object by adding the `UserRole`, `id`, `name`, `canInstallRecommended`, `canUpdateAndInstallLibraries`, `canCreateRestricted`, and `type` properties to it. These properties are used to determine the user's role and permissions within the application.
+
+Overall, this code sets up a local authentication strategy using Passport.js, defines functions to retrieve and authenticate users, and configures serialization and deserialization of user objects in the session.

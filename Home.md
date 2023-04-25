@@ -38,15 +38,19 @@ Our application makes use of various technologies. For an end user to successful
 1) Clone our repo: 
 ```Git clone https://github.com/blhutchings/CS-4820-Telling-Stories.git``` 
 
-2) Install various dependencies via:
-```npm install``` 
+2) Install various dependencies via: ```npm install``` 
 
-3) Creation of env/secrets file with the following variables:
+**NOTE:** If on Windows, you must use Git Bash for ```npm install``` to work as planed.
+Otherwise, the H5P download script will fail.
+
+3) Creation of .env file with the following variables is mandatory.
 ``` 
-DATABASE_URL= 
-SESSION_SECRET= 
-EMAIL= 
-EMAIL_PASSWORD= 
+JWT_SECRET=
+SESSION_SECRET=
+DATABASE_URL=
+DOMAIN=
+EMAIL=
+EMAIL_PASSWORD=
 ``` 
 4) And finally.. **Launch the app!**
 ```npm run start``` 

@@ -11,11 +11,11 @@ The following packages are used in this code:
 ## Routing
 The routing code handles all the HTTP requests to the '/registration' route. There are two routes defined: a GET route and a POST route.
 
-`GET`
+`GET /registration`
 
 It uses the router object from the express module to define a route for handling HTTP GET requests to the root path (/) of the application. The auth.checkNotAuthenticated middleware function is used to check if the user is already authenticated, and if so, redirect them to a different page. Finally, the function passed as the third argument to the router.get() method uses the res.render() method to render the registration.ejs view and pass any validation errors stored in the validationErrors variable to the view.
 
-`POST`
+`POST /registration`
 
 The POST route is used to handle the form submission from the registration page. It first validates the form data using the check() method from the express-validator middleware. If there are validation errors, it adds them to the flash session and redirects back to the registration page to display the errors.
 

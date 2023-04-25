@@ -1,3 +1,16 @@
+## Dependencies
+
+The following packages are used in this code:
+
+* express: A web framework for Node.js
+* express-validator: A middleware for validating form data in Express.js
+* bcrypt: A package for hashing passwords
+* authenticate: A custom module for checking if the user is authenticated
+* database: A custom module for connecting to the database
+
+## Endpoints
+The routing code handles all the HTTP requests to the '/registration' route. There are two routes defined: a GET route and a POST route.
+
 If the NODE_ENV environment variable is not set to "production". If it's not, the dotenv library is used to load environment variables from a .env file. This is a best practice in order to keep sensitive information (such as API keys and secrets) separate from the codebase.
 
 Next, various dependencies are imported into the script, including express, bcrypt, passport, express-flash, express-session, and others.

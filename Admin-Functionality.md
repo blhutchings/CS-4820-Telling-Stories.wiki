@@ -1,6 +1,13 @@
 Users.js file defines a set of endpoints for handling requests related to user administration functionalities (CREATE, READ, UPDATE, DELETE) in an Express web application. The file exports an Express router object, which can be used as middleware to handle various HTTP requests. 
 
+## Search
+There is 
+
 ## Endpoints
+
+`POST /search`
+This route searches the database for a the user that matches the specified user.
+The body must contain ```emailSearch``` which is used to match
 
 `GET /:`
 

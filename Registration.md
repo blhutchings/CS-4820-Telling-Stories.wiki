@@ -8,7 +8,7 @@ The following packages are used in this code:
 * authenticate: A custom module for checking if the user is authenticated
 * database: A custom module for connecting to the database
 
-## Routing
+## Endpoints
 The routing code handles all the HTTP requests to the '/registration' route. There are two routes defined: a GET route and a POST route.
 
 `GET /registration`

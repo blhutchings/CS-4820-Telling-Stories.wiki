@@ -25,8 +25,8 @@ Used to store information about each unique user, has the following fields:
 * firstName String Optional string field to store the user's first name.
 * lastName String Optional string field to store the user's last name.
 * createdAt DateTime Annotated with @default(now()) to indicate that it will automatically set the current date and time as the default value for this field when a new User record is created.
-* UserRole: a relation identifier field of UserRole 
-* Content: a relation identifier field of Content
+* UserRole Relation Identifier field of UserRole 
+* Content Relation Identifier field of Content
 
 
 
@@ -34,8 +34,8 @@ Used to store information about each unique user, has the following fields:
 
 UserRole represents the relationship between a User and a Role. The UserRole model has three fields: 
 * id Int Serves as the primary key for the model and is set to auto-increment by default.
-* user: a relation field that links a UserRole record to a User record. This field is annotated with the @relation directive, which specifies the fields used to establish the relation between the two models. In this case, the fields array contains a single element id, which refers to the primary key of the User model. The references array contains the same value [id], indicating that the user field is a foreign key that references the id field of the User model.
-* role: a field that stores the user's role.
+* role String Stores the user's role.
+* user Relation Field that links a UserRole record to a User record. This field is annotated with the @relation directive, which specifies the fields used to establish the relation between the two models. In this case, the fields array contains a single element id, which refers to the primary key of the User model. The references array contains the same value [id], indicating that the user field is a foreign key that references the id field of the User model.
 
 
 ```model Role{}``` 
